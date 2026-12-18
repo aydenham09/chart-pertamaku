@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard E-Commerce - Irham Muhammad Hamzah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <div>
+        <h1>Dashboard Transaksi E-Commerce</h1>
+        <p class="desc">Ringkasan transaksi keranjang belanja (20 Mei - 19 Juni 2019) dan lama berlangganan pelanggan</p>
+      </div>
+      <div class="identitas">
+        <strong>Irham Muhammad Hamzah</strong>
+        <span>103012330077</span>
+      </div>
+    </header>
+
+    <div class="filter-bar">
+      <span class="filter-label">Periode transaksi:</span>
+      <div class="filter-buttons">
+        <button type="button" class="btn-filter active" data-periode="semua">Semua (31 Hari)</button>
+        <button type="button" class="btn-filter" data-periode="mei">Mei 2019</button>
+        <button type="button" class="btn-filter" data-periode="juni">Juni 2019</button>
+      </div>
+    </div>
+
+    <section class="stats">
+      <div class="stat-box">
+        <span class="stat-title">Total Transaksi</span>
+        <strong class="stat-num" id="stat-tx">-</strong>
+        <span class="stat-sub" id="stat-tx-sub">31 hari tercatat</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-title">Total Item Terjual</span>
+        <strong class="stat-num" id="stat-items">-</strong>
+        <span class="stat-sub" id="stat-items-sub">rata-rata per transaksi</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-title">Pelanggan Bertransaksi</span>
+        <strong class="stat-num" id="stat-cust">-</strong>
+        <span class="stat-sub">pelanggan unik pada periode</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-title">Data Pelanggan</span>
+        <strong class="stat-num">20.000</strong>
+        <span class="stat-sub">76,6% laki-laki, 23,4% perempuan</span>
+      </div>
+    </section>
+
+    <main class="charts">
+      <div class="card card-wide">
+        <h2>Transaksi per Hari</h2>
+        <div class="canvas-box">
+          <canvas id="barChart"></canvas>
+        </div>
+        <p class="chart-note" id="note-bar"></p>
+      </div>
+
+      <div class="card card-side">
+        <h2>Lama Berlangganan Pelanggan</h2>
+        <div class="canvas-box">
+          <canvas id="pieChart"></canvas>
+        </div>
+        <p class="chart-note">Sebaran masa aktif (tenure) dari 20.000 pelanggan terdaftar</p>
+      </div>
+
+      <div class="card card-full">
+        <h2>Tren Transaksi Harian</h2>
+        <div class="canvas-box canvas-line">
+          <canvas id="lineChart"></canvas>
+        </div>
+        <p class="chart-note" id="note-line"></p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Sumber data: Kaggle E-Commerce Dataset (basket_details.csv &amp; customer_details.csv)</p>
+      <p>Irham Muhammad Hamzah (103012330077)</p>
+    </footer>
+  </div>
+</body>
+</html>
